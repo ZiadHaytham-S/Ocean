@@ -1,65 +1,158 @@
+import Button from "@/Components/Button";
+import FeatureBlock from "@/Components/FeatureBlock";
+import FeatureCard from "@/Components/FeatureCard";
+import Heading from "@/Components/Heading";
+import PricingSection from "@/Components/PricingSection";
+import TestimonialsCard from "@/Components/TestimonialCard";
+import { clients } from "@/constants/Clients";
+import { features, featuresBlock } from "@/constants/feature";
+import { testimonials } from "@/constants/testimonials";
+import { ArrowRightCircle, MoveRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <main className="pt-24 lg:pt-28 antialiased">
+        <div className="relative container mx-auto">
+          <Image
+            src={"/bg.png"}
+            width={1920}
+            height={1080}
+            alt="test"
+            className="absolute -z-50 w-full min-h-screen md:max-h-167.5 md:h-full lg:min-h-screen -top-20 left-0 opacity-10"
+          />
+          {/* Home Section */}
+          <section id="home" className="relative scroll-mt-28">
+            <figure className="bubble w-96 lg:w-130 h-96 bg-indigo-600 top-16 -left-40" />
+            <figure className="bubble w-96 lg:w-108.25 h-96 bg-sky-600 bottom-16 md:bottom-44 -right-40 md:right-20" />
+            <div className="flex flex-col text-center space-y-12">
+              <div className="flex flex-col items-center space-y-6">
+                <p className="capitalize border border-slate-700 py-1 px-3 text-xs rounded-3xl cursor-pointer hover:border-sky-500 hover:bg-slate-800 shadow-md transition-all">
+                  new features is now available
+                  <ArrowRightCircle className="inline ml-1 w-4 h-4" />
+                </p>
+                <Heading title="A CRM dashboard for engineering teams" />
+                <p className="max-w-184 leading-normal sm:text-lg sm:leading-8">
+                  Boost engineering team`s productivity with Ocean CRM dashboard
+                  that streamlines project management, collaboration , and
+                  data-driven decision-making
+                </p>
+                <div className="flex items-center gap-4">
+                  <Button>
+                    Get Started
+                    <MoveRight className="w-4 h-4" />
+                  </Button>
+                  <Link href={"#pricing"} className="inline-block">
+                    <Button variant="outline">view pricing</Button>
+                  </Link>
+                </div>
+              </div>
+              <Image
+                src={"/Hero-image.svg"}
+                width={670}
+                height={370}
+                alt="banner"
+                className="mx-auto shadow-xl"
+              />
+            </div>
+          </section>
+          {/* Home Section */}
+
+          {/* Clients Section */}
+          <section
+            id="clients"
+            className="max-w-248 mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-12 gap-y-4 "
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {clients.map((client, index) => (
+              <Image
+                key={index}
+                src={client.imageUrl}
+                width={120}
+                height={80}
+                alt={client.alt}
+                className="w-40 md:w-full mx-auto"
+              />
+            ))}
+          </section>
+          {/* Clients Section */}
+
+          {/* Features section */}
+          <section
+            id="features"
+            className="scroll-mt-28 flex flex-col gap-y-12 md:gap-y-20 lg:gap-y-28"
           >
-            Documentation
-          </a>
+            {/* Part One */}
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+              <Image
+                src={"/bg2.png"}
+                width={1920}
+                height={1080}
+                alt="second banner"
+                className="absolute -z-50 w-full top-0 left-0 opacity-5"
+              />
+              <div className="flex flex-col gap-4 items-center text-center lg:items-start lg:text-start">
+                <Heading title="Powerfull features to help you manage all your leads." />
+                <p className="lg:max-w-146 leading-normal sm:text-lg sm:leading-8">
+                  Our platform helps you streamline your workflow, track all
+                  your leads efficiently, and automate repetitive tasks. With
+                  powerful analytics and real-time insights, you can make
+                  smarter decisions and grow your business faster than ever.
+                </p>
+                <Button>get started</Button>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-1 gap-4">
+                {features.map((feature, index) => (
+                  <FeatureCard key={index} {...feature} />
+                ))}
+              </div>
+            </div>
+            {/* Part One */}
+
+            {/* Part two */}
+            {featuresBlock.map((item, index) => (
+              <FeatureBlock key={index} {...item} />
+            ))}
+            {/* Part two */}
+          </section>
+          {/* Features section */}
+          {/* Pricing Section */}
+          <PricingSection />
+          {/* Pricing Section */}
+
+
+              {/* Testimonials Section */}
+              <section id="testimonials" className="flex flex-col gap-8">
+                <Heading title="Meet our Customers" isCentered/>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {testimonials.map((testimonial , index)=>(
+                <TestimonialsCard key={index} {...testimonial}/>
+              ))}
+                </div>
+              </section>
+              {/* Testimonials Section */}
+
+              {/* Contact section */}
+        <section id="contact">
+          <div className="bg-slate-800 rounded-lg px-8 lg:px-24 py-8 lg:py-12 flex flex-col lg:flex-row justify-between items-center gap-6">
+            <div className="flex flex-col gap-4 text-center lg:text-start">
+              <Heading title="Let’s try our service now!" />
+              <p className="max-w-140 leading-normal text-lg">
+                Experience the power of Ocean CRM dashboard for engineering
+                teams. Boost productivity and streamline collaboration. Get
+                started today!
+              </p>
+            </div>
+            <Button>
+              get started
+              <MoveRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </section>
+        {/* Contact section */}
         </div>
       </main>
-    </div>
+    </>
   );
 }
